@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nana — Catálogo</title>
+    <link rel="stylesheet" href="../assets/style-catalogo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ── Navbar ── -->
+    <header class="navbar" id="navbar">
+        <a href="../index.html" class="logo-mark">NANA</a>
+
+        <nav class="nav-links">
+            <a href="catalogo.html">
+                <span class="nav-link active">Início</span>
+            </a>
+            
+            <a href="filmes.html">
+                <span class="nav-link active">Filmes</span>
+            </a>
+            
+        </nav>
+        
+        <div class="nav-right">
+            <a href="../index.html" class="profile-chip" id="profile-chip" title="Trocar perfil">
+                <img id="nav-avatar" src="" alt="avatar" class="nav-avatar">
+                <span id="nav-name" class="nav-name"></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ── Hero banner 1 ── -->
+    <section class="hero" id="hero-1">
+        <div class="hero-bg">
+            <!-- Imagem de fundo — troque pelo banner de Nana que preferir -->
+            <img src="data:image/jpeg;base64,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"
+                 alt="Nana" id="hero-img-1" class="hero-img" onerror="this.style.display='none'">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">NANA</h1>
+            <p class="hero-meta"><span class="hero-year">2005</span> <span class="hero-badge">14+</span> <span class="hero-seasons">Musical/Romance · 1h 54m</span></p>
+            <p class="hero-synopsis">
+                O filme Nana (2005), baseado no mangá de Ai Yazawa, narra a 
+                história de duas jovens de 20 anos com o mesmo nome que se conhecem em um trem rumo a Tóquio.
+                Nana Osaki, uma vocalista punk ambiciosa, e Nana "Hachi" Komatsu, uma garota ingênua e sonhadora,
+                acabam dividindo o apartamento 707.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-hero-play" id="btn-hero-play-1">▶ ASSISTIR</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Grade de Filmes 1 ── -->
+    <main class="content-area" id="content-area-1">
+        <section class="episodes-section" id="episodes-section-1">
+            <div class="section-header">
+                <h2 class="section-title">Filme</h2>
+            </div>
+            <div class="episodes-grid" id="episodes-grid-1">
+                <!-- Preenchido pelo JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Hero banner 2 ── -->
+    <section class="hero" id="hero-2">
+        <div class="hero-bg">
+            <!-- Imagem de fundo — troque pelo banner de Nana 2 que preferir -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9xk5Fyy3pW8OdnKsVT0i_JeOMfNYfu4ANzA&s"
+                 alt="Nana 2" id="hero-img-2" class="hero-img" onerror="this.style.display='none'">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">NANA 2</h1>
+            <p class="hero-meta"><span class="hero-year">2006</span> <span class="hero-badge">14+</span> <span class="hero-seasons">Musical/Romance · 2h 10m</span></p>
+            <p class="hero-synopsis">
+                Ambientado logo após o final do primeiro filme, Nana 2 foca mais em Nana K. e
+                sua vida amorosa. Um romance se desenvolve entre Nana K. e o baixista do Trapnest,
+                Takumi, assim como com o guitarrista do Black Stones, Nobu. Enquanto isso, Nana O. 
+                trabalha duro para sua banda enquanto tenta encontrar a felicidade. Ambas as garotas 
+                enfrentam dificuldades na vida e tentam impedir que sua amizade se desfaça.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-hero-play" id="btn-hero-play-2">▶ ASSISTIR</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Grade de Filmes 2 ── -->
+    <main class="content-area" id="content-area-2">
+        <section class="episodes-section" id="episodes-section-2">
+            <div class="section-header">
+                <h2 class="section-title">Filme</h2>
+            </div>
+            <div class="episodes-grid" id="episodes-grid-2">
+                <!-- Preenchido pelo JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Modal de player ── -->
+    <div class="modal-overlay" id="modal-player" hidden>
+        <div class="player-box">
+            <div class="player-header">
+                <span id="player-title" class="player-title"></span>
+                <button class="player-close" id="btn-close-player">✕</button>
+            </div>
+            <div class="player-frame-wrap">
+                <iframe
+                    id="player-iframe"
+                    src=""
+                    allowfullscreen
+                    allow="autoplay"
+                    frameborder="0">
+                </iframe>
+            </div>
+            <div class="player-footer">
+                <div class="player-progress-bar">
+                    <div class="player-progress-fill" id="player-progress-fill"></div>
+                </div>
+                <p class="player-note">
+                    ⚠ O progresso é salvo automaticamente ao fechar. 
+                    Para vídeos do Google Drive, o tempo exato pode não ser capturado — 
+                    marque como assistido usando o botão abaixo.
+                </p>
+                <button class="btn-mark-watched" id="btn-mark-watched">✓ MARCAR COMO ASSISTIDO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/filmes.js"></script>
+    <script src="../js/app-catalogo.js"></script>
+</body>
+</html>

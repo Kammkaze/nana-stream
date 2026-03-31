@@ -1,0 +1,458 @@
+/* ══════════════════════════════════════
+   NANA STREAMING — TELA DE PERFIS
+   Estética: dark editorial, manga-inspired
+══════════════════════════════════════ */
+
+:root {
+    --black:       #0a0a0a;
+    --dark:        #111111;
+    --surface:     #1a1a1a;
+    --surface-2:   #242424;
+    --border:      rgba(255,255,255,0.08);
+    --accent:      #e8003d;
+    --accent-dim:  rgba(232, 0, 61, 0.15);
+    --text:        #f0f0f0;
+    --text-muted:  #888;
+    --radius:      10px;
+    --font-serif:  'Noto Serif JP', serif;
+    --font-sans:   'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    min-height: 100vh;
+    background-color: var(--black);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+}
+
+/* Fundo com textura sutil */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,0,61,0.06) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Header ── */
+.site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.logo-mark {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+/* ── Main ── */
+#app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem 4rem;
+    gap: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards 0.1s;
+}
+
+/* ── Grid de perfis ── */
+.profiles-grid {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* ── Card de perfil ── */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+.profile-card:nth-child(1) { animation-delay: 0.15s; }
+.profile-card:nth-child(2) { animation-delay: 0.25s; }
+.profile-card:nth-child(3) { animation-delay: 0.35s; }
+.profile-card:nth-child(4) { animation-delay: 0.45s; }
+.profile-card:nth-child(5) { animation-delay: 0.55s; }
+
+.profile-avatar-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.profile-card:hover .profile-avatar-wrap {
+    border-color: var(--accent);
+    transform: scale(1.04);
+}
+
+.profile-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: calc(var(--radius) - 2px);
+}
+
+/* Overlay de edição (lápis) */
+.edit-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: calc(var(--radius) - 2px);
+    pointer-events: none;
+}
+
+/* Botão X de deletar */
+.btn-delete-profile {
+    position: absolute;
+    top: -8px; right: -8px;
+    width: 24px; height: 24px;
+    background: var(--black);
+    border: 1.5px solid var(--text-muted);
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-delete-profile:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+/* Modo gerenciar: mostra overlay e botão X */
+.profiles-grid.manage-mode .profile-card:not(.card-add) .edit-overlay {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.profiles-grid.manage-mode .btn-delete-profile {
+    display: flex;
+}
+
+/* Evita clicar no perfil ao estar em modo gerenciar */
+.profiles-grid.manage-mode .profile-card:not(.card-add) {
+    cursor: default;
+}
+
+/* overflow visible para o X não ser cortado */
+.profiles-grid.manage-mode .profile-avatar-wrap {
+    overflow: visible;
+}
+.profiles-grid.manage-mode .profile-avatar-wrap img,
+.profiles-grid.manage-mode .edit-overlay {
+    border-radius: calc(var(--radius) - 2px);
+}
+
+.profile-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    text-align: center;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-card:hover .profile-name {
+    color: var(--text);
+}
+
+/* ── Card de adicionar perfil ── */
+.card-add .profile-avatar-wrap {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.card-add:hover .profile-avatar-wrap {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+}
+
+.add-icon {
+    font-size: 3rem;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.card-add:hover .add-icon {
+    color: var(--accent);
+}
+
+/* ── Barra de gerenciar ── */
+.manage-bar {
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards 0.6s;
+}
+
+.btn-manage {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    padding: 0.6rem 2rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-manage:hover,
+.btn-manage.active {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.btn-manage.active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ══════════════════════════════════════
+   MODAIS
+══════════════════════════════════════ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1.5rem;
+}
+
+.modal-overlay[hidden] { display: none; }
+
+.modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    animation: fadeUp 0.25s ease;
+}
+
+.modal-box--small {
+    max-width: 360px;
+    text-align: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    transition: color 0.2s, background 0.2s;
+}
+.modal-close:hover { color: var(--text); background: var(--surface-2); }
+
+.modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.75rem;
+}
+
+.modal-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.75rem;
+    line-height: 1.5;
+}
+
+/* Form */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.form-group input[type="text"] {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus {
+    border-color: var(--accent);
+}
+
+/* Avatar picker */
+.avatar-picker {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+.avatar-option {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.avatar-option:hover { transform: scale(1.05); }
+
+.avatar-option.selected {
+    border-color: var(--accent);
+}
+
+.avatar-option img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Botões do modal */
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.btn-primary, .btn-secondary, .btn-danger {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+.btn-primary:hover { background: #ff1a4f; }
+
+.btn-secondary {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover { color: var(--text); border-color: var(--text-muted); }
+
+.btn-danger {
+    background: var(--accent);
+    color: #fff;
+}
+.btn-danger:hover { background: #c0002f; }
+
+/* ══════════════════════════════════════
+   ANIMAÇÕES
+══════════════════════════════════════ */
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVO
+══════════════════════════════════════ */
+@media (max-width: 600px) {
+    .profile-avatar-wrap { width: 120px; height: 120px; }
+    .profiles-grid { gap: 1.25rem; }
+    .avatar-picker { grid-template-columns: repeat(4, 1fr); }
+    .modal-box { padding: 1.75rem 1.25rem; }
+}

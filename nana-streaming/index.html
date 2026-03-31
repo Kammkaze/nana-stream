@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nana — Quem está assistindo?</title>
+    <link rel="stylesheet" href="assets/style-profiles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-mark">NANA</div>
+    </header>
+
+    <main id="app">
+        <h1 class="page-title">Quem está assistindo?</h1>
+        <ul class="profiles-grid" id="profiles-grid"></ul>
+        <div class="manage-bar">
+            <button class="btn-manage" id="btn-manage">GERENCIAR PERFIS</button>
+        </div>
+    </main>
+
+    <!-- MODAL: Criar perfil -->
+    <div class="modal-overlay" id="modal-create" hidden>
+        <div class="modal-box">
+            <button class="modal-close" data-close-modal="modal-create">✕</button>
+            <h2 class="modal-title">Novo Perfil</h2>
+            <div class="form-group">
+                <label for="input-create-name">Nome</label>
+                <input type="text" id="input-create-name" placeholder="Ex: Mariana" maxlength="20" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Escolha uma foto</label>
+                <div class="avatar-picker" id="avatar-picker-create"></div>
+                <input type="hidden" id="input-create-avatar" value="perfil_1.jpg">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="btn-confirm-create">CRIAR</button>
+                <button class="btn-secondary" data-close-modal="modal-create">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Editar perfil -->
+    <div class="modal-overlay" id="modal-edit" hidden>
+        <div class="modal-box">
+            <button class="modal-close" data-close-modal="modal-edit">✕</button>
+            <h2 class="modal-title">Editar Perfil</h2>
+            <input type="hidden" id="input-edit-id">
+            <div class="form-group">
+                <label for="input-edit-name">Nome</label>
+                <input type="text" id="input-edit-name" maxlength="20" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Foto</label>
+                <div class="avatar-picker" id="avatar-picker-edit"></div>
+                <input type="hidden" id="input-edit-avatar">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="btn-confirm-edit">SALVAR</button>
+                <button class="btn-secondary" data-close-modal="modal-edit">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Excluir perfil -->
+    <div class="modal-overlay" id="modal-delete" hidden>
+        <div class="modal-box modal-box--small">
+            <h2 class="modal-title">Excluir perfil?</h2>
+            <p class="modal-desc">O progresso salvo será perdido permanentemente.</p>
+            <input type="hidden" id="input-delete-id">
+            <div class="modal-actions">
+                <button class="btn-danger" id="btn-confirm-delete">EXCLUIR</button>
+                <button class="btn-secondary" data-close-modal="modal-delete">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/profiles.js"></script>
+    <script src="js/app-profiles.js"></script>
+</body>
+</html>

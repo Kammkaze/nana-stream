@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nana — Catálogo</title>
+    <link rel="stylesheet" href="../assets/style-catalogo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ── Navbar ── -->
+    <header class="navbar" id="navbar">
+        <a href="../index.html" class="logo-mark">NANA</a>
+
+        <nav class="nav-links">
+            <a href="catalogo.html">
+                <span class="nav-link active">Início</span>
+            </a>
+            
+            <a href="filmes.html">
+                <span class="nav-link">Filmes</span>
+            </a>
+            
+        </nav>
+        
+        <div class="nav-right">
+            <a href="../index.html" class="profile-chip" id="profile-chip" title="Trocar perfil">
+                <img id="nav-avatar" src="" alt="avatar" class="nav-avatar">
+                <span id="nav-name" class="nav-name"></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ── Hero banner ── -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <!-- Imagem de fundo — troque pelo banner de Nana que preferir -->
+            <img src="https://wallpaperaccess.com/full/4761552.jpg"
+                 alt="Nana" id="hero-img" class="hero-img" onerror="this.style.display='none'">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">NANA</h1>
+            <p class="hero-meta"><span class="hero-year">2006</span> <span class="hero-badge">14+</span> <span class="hero-seasons">1 temporada · 47 episódios</span></p>
+            <p class="hero-synopsis">
+                Duas jovens com o mesmo nome e destinos opostos se encontram num trem para Tóquio. 
+                Nana Komatsu — romântica e sonhadora — e Nana Osaki — punk e determinada — se tornam 
+                melhores amigas, compartilhando um apartamento e enfrentando amor, fama e amadurecimento.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-hero-play" id="btn-hero-play">▶ ASSISTIR</button>
+                <button class="btn-hero-info" id="btn-hero-info">ℹ EPISÓDIOS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Lista de episódios ── -->
+    <main class="content-area" id="content-area">
+        <section class="episodes-section" id="episodes-section">
+            <div class="section-header">
+                <h2 class="section-title">Episódios</h2>
+                <span class="episodes-count" id="ep-count"></span>
+            </div>
+            <div class="episodes-grid" id="episodes-grid">
+                <!-- Preenchido pelo JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Modal de player ── -->
+    <div class="modal-overlay" id="modal-player" hidden>
+        <div class="player-box">
+            <div class="player-header">
+                <span id="player-title" class="player-title"></span>
+                <button class="player-close" id="btn-close-player">✕</button>
+            </div>
+            <div class="player-frame-wrap">
+                <iframe
+                    id="player-iframe"
+                    src=""
+                    allowfullscreen
+                    allow="autoplay"
+                    frameborder="0">
+                </iframe>
+            </div>
+            <div class="player-footer">
+                <div class="player-progress-bar">
+                    <div class="player-progress-fill" id="player-progress-fill"></div>
+                </div>
+                <p class="player-note">
+                    ⚠ O progresso é salvo automaticamente ao fechar. 
+                    Para vídeos do Google Drive, o tempo exato pode não ser capturado — 
+                    marque como assistido usando o botão abaixo.
+                </p>
+                <button class="btn-mark-watched" id="btn-mark-watched">✓ MARCAR COMO ASSISTIDO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/episodes.js"></script>
+    <script src="../js/app-catalogo.js"></script>
+</body>
+</html>
